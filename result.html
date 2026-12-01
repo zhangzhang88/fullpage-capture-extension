@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>保存截图</title>
+  <link rel="stylesheet" href="result.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="top-header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
+        <h1 class="brand-title">保存截图</h1>
+      </div>
+      <div class="page-meta" id="pageMeta">正在拼接整页截图...</div>
+    </header>
+
+    <div class="divider"></div>
+
+    <main class="main-layout">
+      <section class="preview-pane">
+        <div id="loadingBox" class="loading-box">正在生成整页预览，请稍候...</div>
+        <div id="errorBox" class="error-box hidden"></div>
+        <div id="canvasContainer" class="canvas-container hidden">
+          <canvas id="previewCanvas"></canvas>
+        </div>
+      </section>
+
+      <aside class="actions-pane">
+        <div class="actions-card">
+          <div class="actions-header">行动</div>
+
+          <div class="action-row">
+            <span class="action-label">另存为图片</span>
+            <button id="saveImageBtn" class="action-btn" disabled>另存为图片</button>
+          </div>
+
+          <div class="action-row">
+            <div class="action-label-group">
+              <span class="action-label">保存为PDF</span>
+              <select id="pdfModeSelect" class="mode-select" aria-label="PDF 排版模式">
+                <option value="single" selected>单页完整</option>
+                <option value="a4">A4 分页</option>
+              </select>
+            </div>
+            <button id="savePdfBtn" class="action-btn" disabled>保存为PDF</button>
+          </div>
+
+          <div class="action-row">
+            <span class="action-label">复制到剪贴板</span>
+            <button id="copyBtn" class="action-btn" disabled>复制到剪贴板</button>
+          </div>
+
+          <div id="statusToast" class="status-toast" aria-live="polite"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="result.js"></script>
+</body>
+</html>
